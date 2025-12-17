@@ -1,0 +1,19 @@
+# Base de datos local
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.env/
+
+# Pytest cache
+.pytest_cache/
+
+# VSCode
+.vscode/
+
+# Archivos temporales
+*.log
