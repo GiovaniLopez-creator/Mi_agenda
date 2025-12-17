@@ -1,134 +1,183 @@
-# 📒 Agenda API – FastAPI + SQLite + Testing
+🏆 README.md – Versión Profesional (Portfolio Ready)
+# 📒 Agenda API – FastAPI + SQLite + Testing  
+![Python](https://img.shields.io/badge/Python-3.14-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688?logo=fastapi)
+![SQLite](https://img.shields.io/badge/SQLite-Database-07405e?logo=sqlite)
+![Tests](https://img.shields.io/badge/Tests-Pytest-6A5ACD?logo=pytest)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-Proyecto backend desarrollado como práctica profesional de arquitectura limpia, APIs REST y testing automatizado.
+---
 
+## 📌 Descripción
+
+**Agenda API** es un proyecto backend desarrollado con **FastAPI**, **SQLite**, y **arquitectura modular basada en capas**.  
 Incluye:
-- API REST completa con FastAPI
-- CRUD persistente usando SQLite
-- Modelos de validación con Pydantic
-- Arquitectura modular basada en `src/`
-- Test de lógica, test de CRUD y test de API (pytest)
-- Menú CLI para uso local
-- Documentación automática con Swagger
+
+- CRUD completo de contactos  
+- Validación automática con **Pydantic**  
+- Persistencia real con **SQLite**  
+- **Testing profesional** con pytest y TestClient  
+- Documentación interactiva (Swagger y Redoc)  
+- Arquitectura escalable: `api/`, `agenda/`, `db/`, `schemas/`, `tests/`
+
+El objetivo del proyecto es demostrar habilidades profesionales en desarrollo backend moderno con Python.
 
 ---
 
 ## 🚀 Tecnologías utilizadas
+
 - **Python 3.14**
 - **FastAPI**
-- **Pydantic**
 - **Uvicorn**
 - **SQLite**
+- **Pydantic**
 - **Pytest**
-- **HTTPX (para TestClient)**
+- **HTTPX (TestClient)**
 
 ---
 
 ## 📂 Estructura del proyecto
 
-mi_agenda/
+```text
+Mi_agenda/
 │
 ├── src/
-│ ├── api/
-│ │ ├── main.py
-│ │ └── init.py
-│ ├── agenda/
-│ │ ├── Agenda.py
-│ │ ├── Contacto.py
-│ │ └── init.py
-│ ├── db/
-│ │ ├── conexion.py
-│ │ ├── contactos_crud.py
-│ │ ├── crear_tablas.py
-│ │ └── init.py
-│ └── schemas/
-│ ├── contacto_schema.py
-│ └── init.py
+│   ├── api/                  # Endpoints HTTP (FastAPI)
+│   ├── agenda/               # Lógica de negocio (clases, manejo interno)
+│   ├── db/                   # SQLite + CRUD + conexión
+│   ├── schemas/              # Modelos Pydantic
+│   └── utils/                # Expresiones regulares y helpers
 │
-├── tests/
-│ ├── test_api.py
-│ ├── test_crud.py
-│ ├── test_contacto.py
-│ ├── test_alumno.py
-│ └── test_regex.py
+├── tests/                    # Suite completa de tests
 │
+├── README.md
 ├── requirements.txt
-├── pytest.ini
-└── README.md
+├── .gitignore
+└── pytest.ini
 
----
+🧱 Arquitectura
+           ┌──────────────────┐
+           │     Cliente      │
+           └────────┬─────────┘
+                    │ HTTP
+           ┌────────▼────────┐
+           │     FastAPI     │  ← Endpoints (api/)
+           └────────┬────────┘
+                    │ Llama métodos
+           ┌────────▼────────┐
+           │    Agenda       │  ← Lógica de negocio (agenda/)
+           └────────┬────────┘
+                    │ CRUD
+           ┌────────▼────────┐
+           │    SQLite       │  ← Persistencia (db/)
+           └─────────────────┘
 
-## ▶️ Ejecución del servidor FastAPI
+▶️ Cómo ejecutar el proyecto
+1️⃣ Instalar dependencias
+py -m pip install -r requirements.txt
 
-En la raíz del proyecto correr:
+2️⃣ Crear la base de datos
+py -m src.db.crear_tablas
 
+3️⃣ Levantar el servidor FastAPI
 py -m uvicorn src.api.main:app --reload
 
-Luego abrir en el navegador:
+4️⃣ Abrir la documentación interactiva
 
-- Documentación Swagger:  
-  👉 http://127.0.0.1:8000/docs
+Swagger UI:
+👉 http://127.0.0.1:8000/docs
 
-- Documentación Redoc:  
-  👉 http://127.0.0.1:8000/redoc
+Redoc:
+👉 http://127.0.0.1:8000/redoc
 
----
+📞 Endpoints principales
+Método	Ruta	Descripción
+GET	/contactos	Listar todos los contactos
+POST	/contactos	Crear un nuevo contacto
+GET	/contactos/{id}	Obtener un contacto por ID
+PUT	/contactos/{id}	Actualizar un contacto
+DELETE	/contactos/{id}	Eliminar un contacto
+📤 Ejemplos de uso
+Crear contacto
+curl -X POST http://127.0.0.1:8000/contactos \
+-H "Content-Type: application/json" \
+-d "{\"nombre\":\"Gio\", \"telefono\":\"12345\", \"email\":\"gio@mail.com\"}"
 
-## 🧪 Ejecutar los tests
+Obtener contactos
+curl http://127.0.0.1:8000/contactos
+
+🧪 Testing
+
+Ejecutar toda la suite:
 
 py -m pytest -vv
 
-El proyecto incluye:
-- Tests de API (create, list)
-- Tests del CRUD en SQLite temporal
-- Tests de modelos
-- Tests de lógica (Alumno)
-- Tests de expresiones regulares
 
----
+Incluye:
 
-## 🗄 Crear la base de datos
+Tests de API (GET/POST)
+
+Tests de CRUD con SQLite
+
+Tests de lógica (Alumno)
+
+Tests de regex
+
+Tests de validaciones
+
+Salida esperada:
+
+14 passed in 0.8s
+
+🗄 Base de datos
+
+La BD (SQLite) se genera automáticamente con:
 
 py -m src.db.crear_tablas
 
 
-Esto genera el archivo SQLite necesario para la API.
+Importante:
+El archivo agenda.db NO debe subirse al repositorio (está ignorado con .gitignore).
 
----
 
-## 📞 Endpoints principales
+📦 Instalación rápida (para devs)
+git clone https://github.com/GiovaniLopez-creator/Mi_agenda
+cd Mi_agenda
+py -m pip install -r requirements.txt
+py -m src.db.crear_tablas
+py -m uvicorn src.api.main:app --reload
 
-| Método | Ruta | Descripción |
-|-------|------|-------------|
-| GET | /contactos | Lista todos los contactos |
-| POST | /contactos | Crea un nuevo contacto |
-| GET | /contactos/{id} | Obtiene un contacto por ID |
-| PUT | /contactos/{id} | Actualiza un contacto |
-| DELETE | /contactos/{id} | Elimina un contacto |
+📜 Licencia
 
----
+Este proyecto está bajo licencia MIT, permitiendo uso personal y comercial.
 
-## 🧱 Arquitectura del proyecto
+👨‍💻 Autor
 
-Este proyecto utiliza una arquitectura basada en capas:
+Giovani Lopez
+Desarrollador Backend & Full Stack Trainee
+📧 Email: (giovanilopez3@gmail.com)
+🔗 GitHub: https://github.com/GiovaniLopez-creator
 
-- **api/** → endpoints HTTP  
-- **agenda/** → lógica de negocio  
-- **db/** → acceso a datos (CRUD + SQLite)  
-- **schemas/** → modelos de validación Pydantic  
-- **tests/** → suite de pruebas automatizadas
+⭐ Contribuciones
 
-Esta separación permite:
-- escalabilidad  
-- testing independiente  
-- mayor claridad de responsabilidades  
-- facilidad de mantenimiento  
+¡Contribuciones y sugerencias son bienvenidas!
+Podés abrir issues o pull requests.
 
----
+🎯 Objetivo del proyecto
 
-## 💼 Autor
+Este proyecto fue diseñado para demostrar habilidades reales en:
 
-Proyecto desarrollado como práctica profesional de backend con Python.
+Desarrollo de API REST profesionales
 
----
+Modelado y validación con Pydantic
 
+Testing automatizado
+
+Arquitectura limpia y mantenible
+
+Trabajo con SQLite
+
+Uso de Git y GitHub
+
+Si estás viendo este repositorio y te interesa mi trabajo, ¡no dudes en contactarme!
